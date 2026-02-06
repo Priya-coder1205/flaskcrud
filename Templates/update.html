@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div.container>
+    <h1 >Add Employees Data</h1>  
+</div>
+
+<form action="/update/{{employee.sno}}" method="post">
+  <div class="mb-3">
+    <label for="name" class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="name" name="name" value="{{employee.name}}" placeholder="Enter your full name">
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="email" name="email" value="{{employee.email}}" placeholder="Enter your email"> 
+  </div>
+  <div class="mb-3">
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+
+<div class="container">
+    <h2 class="text-center">All Employees Data</h2>    
+
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">SNo</th>
+      <th scope="col">Full Name</th>
+      <th scope="col">Email Address</th>
+      <th scope="col">Actions</th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in all_employees %}
+        <tr>
+      <th scope="row">{{ i.sno }}</th>
+      <td>{{ i.name }}</td>
+      <td>{{ i.email}}</td>
+      <td>
+        <a href="/update/{{ i.sno }}" class="btn btn-dark btn-sm">Update</a>
+        <a href="/delete/{{ i.sno }}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+      
+    </tr>
+    {% endfor %}
+    
+  </tbody>
+</table>
+
+</div>
+    
+{% endblock body %}
